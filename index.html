@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Unidad 6 – Simulador de Máquina de Turing</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <header>
+    <h1>Unidad 6 – Simulación de una Máquina de Turing</h1>
+    <p>Objetivo: Implementar la simulación de una cinta con reglas de transición.</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <label for="preset">Propuesta:</label>
+      <select id="preset">
+        <option value="equal_ab">A) Igual número de a y b</option>
+        <option value="palindrome">B) Palíndromos (a/b)</option>
+        <option value="binary_add">C) Suma binaria (ej: 101+11=)</option>
+      </select>
+
+      <div class="row">
+        <label for="inputStr">Entrada de la cinta:</label>
+        <input id="inputStr" type="text" placeholder="Ej: abba | aababb | 101+11=" />
+      </div>
+
+      <div class="row">
+        <button id="btnLoad">Cargar</button>
+        <button id="btnStep">Paso</button>
+        <button id="btnRun">Ejecutar</button>
+        <button id="btnStop">Detener</button>
+        <button id="btnReset">Reiniciar</button>
+      </div>
+
+      <div class="row speed">
+        <label for="speed">Velocidad:</label>
+        <input id="speed" type="range" min="50" max="800" step="10" value="250" />
+        <span id="speedVal">250 ms/paso</span>
+      </div>
+
+      <details>
+        <summary>Reglas de transición (lectura → escritura, movimiento, siguiente estado)</summary>
+        <pre id="rulesView"></pre>
+      </details>
+
+      <div id="status" class="status">Estado: —</div>
+    </section>
+
+    <section class="tape-wrapper">
+      <div id="tape" class="tape"></div>
+      <div id="head" class="head">▼</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Aprendizajes: autómatas con memoria infinita, estados, transiciones y control de flujo.</p>
+  </footer>
+
+  <script src="metodos.js"></script>
+</body>
+</html>
